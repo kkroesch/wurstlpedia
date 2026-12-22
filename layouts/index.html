@@ -1,8 +1,8 @@
 {{ define "styles" }}
   {{ $portal := resources.Get "css/portal.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $portal.RelPermalink }}" integrity="{{ $portal.Data.Integrity }}">
-  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
-  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+  <link rel="stylesheet" href="{{ "pagefind/pagefind-component-ui.css" | relURL }}">
+  <script src="{{ "pagefind/pagefind-component-ui.js" | relURL }}" type="module"></script>
 {{ end }}
 
 {{ define "body_class" }}portal-page{{ end }}
