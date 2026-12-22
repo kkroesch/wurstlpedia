@@ -1,0 +1,111 @@
+{{ define "styles" }}
+  {{ $portal := resources.Get "css/portal.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $portal.RelPermalink }}" integrity="{{ $portal.Data.Integrity }}">
+{{ end }}
+
+{{ define "body_class" }}portal-page{{ end }}
+
+{{ define "main" }}
+  <main>
+    <header class="central-header">
+      <!-- bewusst leer: Wortmarke steckt im Logo -->
+    </header>
+
+    <figure class="central-logo">
+      <img src="{{ "logo.webp" | relURL }}" alt="{{ site.Title }} Logo">
+    </figure>
+
+    <div class="search-container">
+      <form class="search-box" id="search-form" role="search">
+        <label for="search-input" class="sr-only">{{ site.Title }} durchsuchen</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          name="q"
+          placeholder="{{ site.Title }} durchsuchen …"
+          list="wurstlpedia-entries"
+          autocomplete="off"
+        >
+        <datalist id="wurstlpedia-entries"></datalist>
+        <button class="search-button" type="submit" aria-label="Suchen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+      </form>
+      <p class="search-hint" id="search-hint" aria-live="polite"></p>
+    </div>
+
+    {{ $articles := (where site.RegularPages "Section" "artikel").ByDate.Reverse }}
+    {{ if $articles }}
+    <section class="recent-articles" aria-labelledby="recent-articles-title">
+      <h2 id="recent-articles-title" class="recent-heading">Neueste Artikel</h2>
+      <ul class="recent-list">
+        {{ range first 10 $articles }}
+        <li>
+          <a class="recent-item" href="{{ .RelPermalink }}">
+            <span class="recent-item-body">
+              <span class="recent-item-title">{{ .Title }}</span>
+              {{ with .Description }}
+              <span class="recent-item-desc">{{ . }}</span>
+              {{ end }}
+            </span>
+            <time class="recent-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  </main>
+
+  <footer>
+    <hr class="footer-rule">
+
+    {{ with site.GetPage "/artikel" }}
+    {{ with .Sections.ByWeight }}
+    <nav class="site-grid" aria-label="Bereiche in {{ site.Title }}">
+      {{ range . }}
+        {{ $section := . }}
+        <a class="site-link" href="{{ $section.RelPermalink }}">
+          <span class="site-icon" aria-hidden="true">
+            {{- with $section.Params.icon -}}
+              {{- $res := $section.Resources.GetMatch . -}}
+              {{- if and $res (strings.HasSuffix (lower .) ".svg") -}}
+                {{ $res.Content | safeHTML }}
+              {{- else if $res -}}
+                <img src="{{ $res.RelPermalink }}" alt="">
+              {{- else if strings.Contains . "." -}}
+                <img src="{{ . | relURL }}" alt="">
+              {{- else -}}
+                <span class="site-icon-glyph">{{ . }}</span>
+              {{- end -}}
+            {{- else -}}
+              <svg viewBox="0 0 36 36" fill="none">
+                <rect x="6" y="5" width="24" height="26" rx="2.5" stroke="var(--icon-secondary)" stroke-width="2"/>
+                <line x1="12" y1="13" x2="24" y2="13" stroke="var(--icon-accent)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="12" y1="19" x2="24" y2="19" stroke="var(--icon-secondary)" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="12" y1="25" x2="19" y2="25" stroke="var(--icon-secondary)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            {{- end -}}
+          </span>
+          <span class="site-meta">
+            <span class="site-title">{{ $section.Title }}</span>
+            {{ with ($section.Params.tagline | default $section.Description) }}
+            <span class="site-tagline">{{ . }}</span>
+            {{ end }}
+          </span>
+        </a>
+      {{ end }}
+    </nav>
+    {{ end }}
+  {{ end }}
+
+
+    <p class="footer-legal">
+      Ein Nebenprojekt auf <a href="{{ site.Params.portalURL }}">{{ site.Params.portalLabel }}</a>
+    </p>
+  </footer>
+{{ end }}

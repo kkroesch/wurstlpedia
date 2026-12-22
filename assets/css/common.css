@@ -1,0 +1,123 @@
+/* ==========================================================================
+   WURSTLPEDIA – GEMEINSAME DESIGN-TOKENS (:root)
+   Basis für Portal (index.html) und alle Artikel (*.html)
+   ========================================================================== */
+:root {
+  /* Farben – Hellmodus (Standard) */
+  --bg-page: #ffffff;
+  --bg-surface: #f8f9fa;
+  --bg-surface-alt: #eaecf0;
+  --bg-infobox-header: #cedff2;
+  --bg-ambox: #fbfbfb;
+  --text-base: #202122;
+  --text-muted: #54595d;
+  --text-subtle: #72777d;
+
+  --border-strong: #a2a9b1;
+  --border-base: #c8ccd1;
+  --border-subtle: #eaecf0;
+
+  /* Wikipedia-Linkfarben */
+  --link-color: #3366cc;
+  --link-hover: #2a4b8d;
+  --link-visited: #795cb2;
+  --link-red: #ba0000;
+  --link-red-hover: #a10000;
+
+  /* Akzente */
+  --accent-blue: #3366cc;
+  --accent-ambox: #f28500;
+  --notice-bg: #eaf3ff;
+  --notice-border: #3366cc;
+
+  /* Typografie */
+  --font-serif: 'Linux Libertine', Georgia, Times, 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Lato, Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  --article-font-size: 18px;
+  --article-line-height: 1.6;
+  --content-max-width: 1000px;
+
+  /* Header */
+  --header-height: 62px;
+}
+
+/* Automatischer Dunkelmodus (Systemeinstellung) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #101418;
+    --bg-surface: #202122;
+    --bg-surface-alt: #27292d;
+    --bg-infobox-header: #1e324a;
+    --bg-ambox: #1a1d21;
+    --text-base: #eaecf0;
+    --text-muted: #a2a9b1;
+    --text-subtle: #8b949e;
+
+    --border-strong: #54595d;
+    --border-base: #3b4045;
+    --border-subtle: #27292d;
+
+    --link-color: #6b9cff;
+    --link-hover: #8cb4ff;
+    --link-visited: #b59de3;
+    --link-red: #ff6b6b;
+    --link-red-hover: #ff8e8e;
+
+    --accent-ambox: #f2a900;
+    --notice-bg: #172436;
+    --notice-border: #6b9cff;
+  }
+}
+
+/* ==========================================================================
+   BASIS & RESET (GEMEINSAM)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-base);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-base);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover, a:focus-visible {
+  text-decoration: underline;
+  color: var(--link-hover);
+}
+
+/* Barrierefreie Fokus-Markierung */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

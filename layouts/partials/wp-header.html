@@ -1,0 +1,23 @@
+<header class="wp-header" role="banner">
+  <a href="{{ "" | relURL }}" class="wp-brand" aria-label="{{ site.Title }} Startseite">
+    <img src="{{ "logo.png" | relURL }}" alt="{{ site.Title }} Logo" width="50" height="50">
+    <span class="brand-text">
+      <strong>{{ upper site.Title }}</strong><br>
+      <small>{{ site.Params.slogan }}</small>
+    </span>
+  </a>
+
+  <div class="wp-header-center">
+    <form class="wp-search-form" id="search-form" role="search">
+      <label for="search-input" class="sr-only">{{ site.Title }} durchsuchen</label>
+      <input type="search" id="search-input" class="wp-search-input" placeholder="{{ site.Title }} durchsuchen" autocomplete="off">
+      <button type="submit" class="wp-search-btn">Suchen</button>
+    </form>
+  </div>
+
+  <nav class="wp-header-end" aria-label="Benutzerwerkzeuge">
+    <a href="#top" class="js-dummy-action" data-message="{{ .Params.dummy.account | default "Hinweis: Benutzerkonten werden auf Wurstlpedia nicht vergeben." }}">Benutzerkonto erstellen</a>
+    <a href="#top" class="js-dummy-action" data-message="{{ .Params.dummy.login | default "Hinweis: Die Anmeldung ist vorübergehend nicht erforderlich." }}">Anmelden</a>
+    <a href="{{ "" | relURL }}" class="js-random-article">Zufälliger Blödsinn</a>
+  </nav>
+</header>

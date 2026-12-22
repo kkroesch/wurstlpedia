@@ -1,0 +1,68 @@
+baseURL = 'https://wurstlpedia.kroesch.net/'
+languageCode = 'de-CH'
+defaultContentLanguage = 'de'
+title = 'Wurstlpedia'
+
+# Optional fuer automatisches "zuletzt bearbeitet" aus Git-Commits:
+# enableGitInfo = true
+
+[taxonomies]
+  category = 'categories'
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+    [markup.goldmark.extensions]
+      footnote = true
+      linkify = false
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
+
+[params]
+  slogan = 'Die freie Enzyklopädie'
+  subtitle = 'aus Wurstlpedia, der freien Spass-Enzyklopädie'
+  description = 'Wurstlpedia – die freie Enzyklopädie für besondere Fundstücke und Einstieg auf kroesch.ch.'
+  license = 'Der Text ist unter der Lizenz „Freie Schnauze mit Quellenangabe“ verfügbar.'
+  portalURL = 'https://kroesch.ch/'
+  portalLabel = 'kroesch.ch'
+
+  [[params.portalLinks]]
+    id = 'computing'
+    title = 'Computing'
+    tagline = 'Code & Systeme'
+    url = 'https://kroesch.ch/computing/'
+
+  [[params.portalLinks]]
+    id = 'tools'
+    title = 'Tools'
+    tagline = 'Kleine Helfer'
+    url = 'https://kroesch.ch/tools/'
+
+  [[params.portalLinks]]
+    id = 'waffen'
+    title = 'Waffen'
+    tagline = 'Schiesssport'
+    url = 'https://kroesch.ch/waffen/'
+
+  [[params.portalLinks]]
+    id = 'outdoor'
+    title = 'Outdoor'
+    tagline = 'Unterwegs'
+    url = 'https://kroesch.ch/outdoor/'
+
+  [[params.portalLinks]]
+    id = 'posts'
+    title = 'Posts'
+    tagline = 'Notizen & Texte'
+    url = 'https://kroesch.ch/posts/'

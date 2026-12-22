@@ -1,0 +1,12 @@
+{{- $pages := (where site.RegularPages "Section" "artikel").ByDate.Reverse -}}
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "description" (.Description | default (.Summary | plainify | strings.TrimSpace))
+    "categories" (.Params.categories | default (slice))
+    "date" (.Date.Format "2006-01-02")
+  ) -}}
+{{- end -}}
+{{- $items | jsonify (dict "indent" "  ") -}}

@@ -1,0 +1,6 @@
+<footer class="wp-footer" role="contentinfo">
+  {{ if .IsPage }}
+  <p>Diese Seite wurde zuletzt am {{ .Lastmod.Format "2. January 2006 um 15:04" | replaceRE "January" "Januar" | replaceRE "February" "Februar" | replaceRE "March" "März" | replaceRE "May" "Mai" | replaceRE "June" "Juni" | replaceRE "July" "Juli" | replaceRE "October" "Oktober" | replaceRE "December" "Dezember" }} Uhr bearbeitet.</p>
+  {{ end }}
+  <p>{{ site.Params.license }}</p>
+</footer>

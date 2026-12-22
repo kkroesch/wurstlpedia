@@ -1,0 +1,27 @@
+{{- $src := .Get "src" | default (.Get "svg") -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" -}}
+{{- if and (not $alt) $caption -}}
+  {{- $alt = $.Page.RenderString $caption | plainify -}}
+{{- end -}}
+{{- $class := .Get "class" | default "thumb-tright" -}}
+{{- $width := .Get "width" -}}
+{{- with $src -}}
+<figure class="{{ $class }}"{{ with $width }} style="width: {{ . | safeCSS }};"{{ end }}>
+  {{- $res := $.Page.Resources.GetMatch . -}}
+  {{- if and $res (strings.HasSuffix (lower .) ".svg") -}}
+    <div class="thumb-inner">{{ $res.Content | safeHTML }}</div>
+  {{- else -}}
+    {{- $full := $.Get "full" | default ($.Get "link") | default . -}}
+    {{- $fullRes := $.Page.Resources.GetMatch $full -}}
+    {{- $srcUrl := . | relURL -}}
+    {{- with $res }}{{ $srcUrl = .RelPermalink }}{{ end -}}
+    {{- $fullUrl := $full | relURL -}}
+    {{- with $fullRes }}{{ $fullUrl = .RelPermalink }}{{ end -}}
+    <a href="{{ $fullUrl }}"><img src="{{ $srcUrl }}" alt="{{ $alt }}"></a>
+  {{- end -}}
+  {{- with $caption -}}
+  <figcaption class="thumbcaption">{{ $.Page.RenderString . }}</figcaption>
+  {{- end -}}
+</figure>
+{{- end -}}

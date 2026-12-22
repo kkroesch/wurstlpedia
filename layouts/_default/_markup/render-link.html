@@ -1,0 +1,22 @@
+{{- $dest := .Destination -}}
+{{- $isExternal := or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://") (strings.HasPrefix $dest "mailto:") -}}
+{{- $isAnchor := strings.HasPrefix $dest "#" -}}
+{{- if $isExternal -}}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }} target="_blank" rel="noopener noreferrer">{{ .Text | safeHTML }}</a>
+{{- else if $isAnchor -}}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- else -}}
+  {{- $clean := strings.Trim $dest "/" -}}
+  {{- $target := .Page.GetPage $clean -}}
+  {{- if not $target -}}
+    {{- $target = site.GetPage (printf "/artikel/%s" $clean) -}}
+  {{- end -}}
+  {{- if not $target -}}
+    {{- $target = site.GetPage $dest -}}
+  {{- end -}}
+  {{- if $target -}}
+    <a href="{{ $target.RelPermalink }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+  {{- else -}}
+    <a href="#top" class="new js-dummy-action" data-message="Der Artikel „{{ .PlainText }}“ existiert noch nicht. Anlegen mit: just new {{ $clean }}" title="Seite existiert noch nicht: {{ .PlainText }}">{{ .Text | safeHTML }}</a>
+  {{- end -}}
+{{- end -}}

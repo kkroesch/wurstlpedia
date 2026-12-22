@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ .Params.lang | default site.Language.LanguageCode }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+
+  <!-- Open Graph fuer Link-Vorschauen in Chats -->
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ .Description | default site.Params.description }}">
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "logo.webp" | absURL }}">
+
+  {{ $common := resources.Get "css/common.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $common.RelPermalink }}" integrity="{{ $common.Data.Integrity }}">
+  {{ block "styles" . }}{{ end }}
+
+  {{ $js := resources.Get "js/wurstlpedia.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</head>
+<body class="{{ block "body_class" . }}wp-page{{ end }}" data-search-index="{{ "index.json" | relURL }}">
+  {{ block "main" . }}{{ end }}
+</body>
+</html>

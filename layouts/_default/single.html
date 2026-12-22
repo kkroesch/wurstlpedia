@@ -1,0 +1,81 @@
+{{ define "styles" }}
+  {{ $article := resources.Get "css/article.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $article.RelPermalink }}" integrity="{{ $article.Data.Integrity }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+{{ end }}
+
+{{ define "main" }}
+  {{ partial "wp-header.html" . }}
+
+  <div class="wp-page-container">
+    <main class="wp-main" id="top">
+      <article>
+        <div class="wp-article-header">
+          <h1 class="wp-article-title">{{ .Title }}</h1>
+          <button type="button" class="wp-lang-pill js-dummy-action" data-message="Verfügbare Sprachen: 1 Dialekt ({{ .Params.dialect | default "Wurstlpedisches Amtsdeutsch" }}).">
+            1 Dialekt ▾
+          </button>
+        </div>
+
+        <div class="wp-tabs-bar" role="navigation" aria-label="Artikelaktionen">
+          <div class="wp-tabs-group">
+            <button type="button" class="wp-tab active">Artikel</button>
+            <button type="button" class="wp-tab red js-dummy-action" data-message="{{ .Params.dummy.discussion | default "Die Diskussionsseite wurde noch nicht angelegt." }}">Diskussion</button>
+          </div>
+          <div class="wp-tabs-group">
+            <button type="button" class="wp-tab active">Lesen</button>
+            <button type="button" class="wp-tab js-dummy-action" data-message="Bearbeitungsmodus in dieser statischen Ausgabe deaktiviert. Quelle: Markdown-Datei im Repo.">Quelltext bearbeiten</button>
+            <button type="button" class="wp-tab js-dummy-action" data-message="{{ .Params.dummy.history | default (printf "Versionsgeschichte: zuletzt bearbeitet am %s." (.Lastmod.Format "02.01.2006")) }}">Versionsgeschichte</button>
+          </div>
+        </div>
+
+        <div class="wp-inline-notice" id="inline-notice" role="status" aria-live="polite">
+          <span id="inline-notice-text"></span>
+          <button type="button" id="inline-notice-close" aria-label="Hinweis schliessen">×</button>
+        </div>
+
+        <div class="wp-content">
+          <div class="wp-sitesub">{{ site.Params.subtitle }}</div>
+
+          {{ with .Params.hatnote }}
+          <div class="wp-hatnote">{{ $.RenderString . }}</div>
+          {{ end }}
+
+          {{ partial "infobox.html" . }}
+
+          {{ with .TableOfContents }}
+            {{ if strings.Contains (string .) "<li" }}
+            <nav class="wp-toc" aria-label="Inhaltsverzeichnis">
+              <div class="wp-toc-title">Inhaltsverzeichnis</div>
+              {{ . }}
+            </nav>
+            {{ end }}
+          {{ end }}
+
+          {{ .Content }}
+
+          {{ with .GetTerms "categories" }}
+          <div class="catlinks" role="navigation" aria-label="Kategorien">
+            <a href="{{ "categories/" | relURL }}">Kategorien</a>:
+            <ul>
+              {{ range . }}
+              <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+              {{ end }}
+            </ul>
+          </div>
+          {{ end }}
+        </div>
+      </article>
+    </main>
+  </div>
+
+  {{ partial "wp-footer.html" . }}
+
+  <dialog id="lightbox" class="lightbox" aria-label="Bildansicht">
+    <button type="button" class="lightbox-close" aria-label="Schliessen">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+{{ end }}

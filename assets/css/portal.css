@@ -1,0 +1,376 @@
+/* ==========================================================================
+   PORTAL-EIGENE STYLES (index.html)
+   Basis-Tokens, Reset, Typografie & .sr-only kommen aus common.css
+   ========================================================================== */
+:root {
+  --portal-surface: #ffffff;
+  --portal-surface-hover: var(--bg-surface);
+  --portal-divider: var(--border-base);
+  --portal-accent: var(--link-color);
+  --portal-accent-hover: var(--link-hover);
+  --accent-soft: rgba(51, 102, 204, 0.18);
+  --icon-accent: var(--link-color);
+  --icon-secondary: var(--text-muted);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-focus: 0 0 0 3px var(--accent-soft), 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --portal-surface: #181d23;
+    --portal-surface-hover: #202730;
+    --portal-divider: #2f3742;
+    --portal-accent: #4c82e8;
+    --portal-accent-hover: #6b9bf2;
+    --accent-soft: rgba(76, 130, 232, 0.25);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Wortmarke oben (wie wikipedia.org) */
+.central-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 5.5vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  font-variant: small-caps;
+  color: var(--text-base);
+}
+
+.wordmark span {
+  font-size: 1.2em;
+  font-variant: normal;
+  text-transform: uppercase;
+}
+
+.slogan {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Großes Logo in der Mitte */
+.central-logo {
+  margin: 0 0 2.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.central-logo img {
+  display: block;
+  width: clamp(260px, 45vw, 480px);
+  height: auto;
+  /* Falls logo.webp im Dunkelmodus noch einen weißen Hintergrund hat:
+     border-radius: 50%; background: #fff; padding: 6px; */
+}
+
+/* Abgerundetes Suchfenster ohne Sprachauswahl */
+.search-container {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.search-box {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  background-color: var(--portal-surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--portal-accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0.85rem 1.35rem;
+  font-size: 1.05rem;
+  font-family: inherit;
+  color: var(--text-base);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-button {
+  flex-shrink: 0;
+  width: 60px;
+  border: 0;
+  background-color: var(--portal-accent);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.search-button:hover {
+  background-color: var(--portal-accent-hover);
+}
+
+.search-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+.search-hint {
+  min-height: 1.35rem;
+  margin: 0.65rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Trennlinie & unterer Bereich (wie Wikimedia-Projekte) */
+footer {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.25rem;
+}
+
+.footer-rule {
+  border: 0;
+  border-top: 1px solid var(--portal-divider);
+  margin: 0 0 1.75rem;
+}
+
+.site-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.site-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.site-link:hover,
+.site-link:focus-visible {
+  background-color: var(--portal-surface-hover);
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+.site-link:focus-visible {
+  box-shadow: 0 0 0 2px var(--portal-accent);
+}
+
+.site-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-icon svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.site-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.site-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--portal-accent);
+}
+
+.site-tagline {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-legal {
+  margin: 1.75rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-legal a {
+  color: var(--portal-accent);
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: var(--portal-accent-hover);
+  text-decoration: underline;
+}
+
+.recent-articles {
+  width: 100%;
+  max-width: 540px;
+  margin: 2.25rem auto 0;
+}
+
+.recent-heading {
+  margin: 0 0 0.6rem 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.recent-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--portal-divider);
+  border-radius: 10px;
+  background-color: var(--portal-surface);
+  overflow: hidden;
+}
+
+.recent-list li + li {
+  border-top: 1px solid var(--portal-divider);
+}
+
+.recent-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.recent-item:hover,
+.recent-item:focus-visible {
+  background-color: var(--portal-surface-hover);
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+.recent-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--portal-accent);
+}
+
+.recent-item-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.recent-item-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--portal-accent);
+  overflow-wrap: anywhere;
+}
+
+.recent-item:hover .recent-item-title {
+  color: var(--portal-accent-hover);
+  text-decoration: underline;
+}
+
+.recent-item-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.recent-item-date {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .site-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  main {
+    padding-top: 2.5rem;
+  }
+
+  .recent-item {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .site-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .site-link {
+    padding: 0.7rem;
+  }
+}
+
+.search-hint a {
+  font-weight: 600;
+  color: var(--portal-accent);
+}
+
+.search-hint a:hover {
+  color: var(--portal-accent-hover);
+  text-decoration: underline;
+}

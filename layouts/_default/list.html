@@ -1,0 +1,51 @@
+{{ define "styles" }}
+  {{ $article := resources.Get "css/article.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $article.RelPermalink }}" integrity="{{ $article.Data.Integrity }}">
+{{ end }}
+
+{{ define "main" }}
+  {{ partial "wp-header.html" . }}
+
+  <div class="wp-page-container">
+    <main class="wp-main" id="top">
+      <article>
+        <div class="wp-article-header">
+          <h1 class="wp-article-title">{{ if eq .Kind "taxonomy" }}Kategorien{{ else if eq .Kind "term" }}Kategorie: {{ .Title }}{{ else }}{{ .Title | default "Alle Artikel" }}{{ end }}</h1>
+        </div>
+
+        <div class="wp-inline-notice" id="inline-notice" role="status" aria-live="polite">
+          <span id="inline-notice-text"></span>
+          <button type="button" id="inline-notice-close" aria-label="Hinweis schliessen">×</button>
+        </div>
+
+        <div class="wp-content">
+          <div class="wp-sitesub"><a href="{{ "" | relURL }}">← Startseite</a> · {{ site.Params.subtitle }}</div>
+          {{ .Content }}
+
+          {{ if eq .Kind "taxonomy" }}
+          <ul class="wp-list">
+            {{ range .Data.Terms.Alphabetical }}
+            <li>
+              <a class="wp-list-title" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+              <div class="wp-list-meta">{{ .Count }} Artikel</div>
+            </li>
+            {{ end }}
+          </ul>
+          {{ else }}
+          <ul class="wp-list">
+            {{ range .Pages.ByDate.Reverse }}
+            <li>
+              <a class="wp-list-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+              {{ with .Description }}<p class="wp-list-desc">{{ . }}</p>{{ end }}
+              <div class="wp-list-meta">{{ .Date.Format "02.01.2006" }}</div>
+            </li>
+            {{ end }}
+          </ul>
+          {{ end }}
+        </div>
+      </article>
+    </main>
+  </div>
+
+  {{ partial "wp-footer.html" . }}
+{{ end }}

@@ -1,0 +1,13 @@
+{{- with .Params.infobox -}}
+<table class="infobox">
+  <caption>{{ $.Params.infobox_title | default $.Title }}</caption>
+  <tbody>
+    {{- range . -}}
+    <tr>
+      <th scope="row">{{ .key }}</th>
+      <td>{{ $.RenderString (printf "%v" .value) }}</td>
+    </tr>
+    {{- end -}}
+  </tbody>
+</table>
+{{- end -}}

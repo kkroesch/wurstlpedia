@@ -1,0 +1,7 @@
+<div class="ambox{{ with .Get "type" }} ambox-{{ . }}{{ end }}" role="note">
+  <div class="ambox-icon" aria-hidden="true">{{ .Get "icon" | default "!" }}</div>
+  <div class="ambox-body">
+    {{- with .Get "title" }}<p class="ambox-title"><strong>{{ . }}</strong></p>{{ end -}}
+    {{- with (strings.TrimSpace .Inner) }}{{ $.Page.RenderString (dict "display" "block") . }}{{ end -}}
+  </div>
+</div>
