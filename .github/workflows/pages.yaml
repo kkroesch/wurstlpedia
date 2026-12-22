@@ -23,7 +23,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: "0.XX.X" # durch Ausgabe von `hugo version` ersetzen
+      HUGO_VERSION: "0.169.0"
       TZ: Europe/Zurich
     steps:
       - name: Repository auschecken
