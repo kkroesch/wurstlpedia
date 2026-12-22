@@ -374,3 +374,8 @@ footer {
   color: var(--portal-accent-hover);
   text-decoration: underline;
 }
+
+.search-container {
+  display: flex;
+  justify-content: center;
+}
