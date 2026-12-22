@@ -38,6 +38,9 @@ jobs:
             | tar -xz -C "${RUNNER_TEMP}/hugo" hugo
           echo "${RUNNER_TEMP}/hugo" >> "${GITHUB_PATH}"
 
+      - name: uv einrichten
+        uses: astral-sh/setup-uv@v5
+
       - name: GitHub Pages konfigurieren
         id: pages
         uses: actions/configure-pages@v5
@@ -47,6 +50,10 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: |
           hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Suchindex bauen (Pagefind)
+        run: |
+          uv run python3 -m pagefind --site public
 
       - name: Build-Artefakt hochladen
         uses: actions/upload-pages-artifact@v3
