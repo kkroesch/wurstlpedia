@@ -1,6 +1,8 @@
 {{ define "styles" }}
   {{ $portal := resources.Get "css/portal.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $portal.RelPermalink }}" integrity="{{ $portal.Data.Integrity }}">
+  <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
 {{ end }}
 
 {{ define "body_class" }}portal-page{{ end }}
@@ -16,26 +18,8 @@
     </figure>
 
     <div class="search-container">
-      <form class="search-box" id="search-form" role="search">
-        <label for="search-input" class="sr-only">{{ site.Title }} durchsuchen</label>
-        <input
-          id="search-input"
-          class="search-input"
-          type="search"
-          name="q"
-          placeholder="{{ site.Title }} durchsuchen …"
-          list="wurstlpedia-entries"
-          autocomplete="off"
-        >
-        <datalist id="wurstlpedia-entries"></datalist>
-        <button class="search-button" type="submit" aria-label="Suchen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-          </svg>
-        </button>
-      </form>
-      <p class="search-hint" id="search-hint" aria-live="polite"></p>
+      <pagefind-modal-trigger></pagefind-modal-trigger>
+      <pagefind-modal></pagefind-modal>
     </div>
 
     {{ $articles := (where site.RegularPages "Section" "artikel").ByDate.Reverse }}
