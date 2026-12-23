@@ -17,3 +17,6 @@ clean:
 
 fetch article category="common":
     uv run --group fetch fetch_wiki.py "{{article}}" -s {{category}}
+
+serve:
+    caddy run
