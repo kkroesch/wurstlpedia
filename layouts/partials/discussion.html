@@ -1,0 +1,9 @@
+{{- with .Resources.Get "discussion.md" -}}
+<section id="diskussion" class="wp-discussion" data-pagefind-ignore>
+  <h2>Diskussion</h2>
+  <div class="wp-discussion-body">
+    {{ .Content }}
+  </div>
+</section>
+{{- end -}}
+

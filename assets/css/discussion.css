@@ -1,0 +1,35 @@
+.wp-discussion {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid color-mix(in srgb, var(--text-muted) 35%, transparent);
+}
+
+.wp-discussion-body h3 {
+  margin-top: 1.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 20%, transparent);
+  font-size: 1.05rem;
+}
+
+.wp-discussion-body > ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.wp-discussion-body ul ul {
+  list-style: none;
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, var(--text-muted) 25%, transparent);
+}
+
+a.wp-link-missing,
+a.wp-link-missing:visited {
+  color: #ba0000;
+}
+
+a.wp-link-missing:hover,
+a.wp-link-missing:focus-visible {
+  color: #8b0000;
+  text-decoration: underline;
+}
