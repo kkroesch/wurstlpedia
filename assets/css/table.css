@@ -1,0 +1,31 @@
+/* Tabellen im Booktabs-Stil (Faktenbox ausgenommen) */
+.wp-content table:not(.infobox) {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  border-top: 2px solid var(--text-base);
+  border-bottom: 2px solid var(--text-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-content table:not(.infobox) th,
+.wp-content table:not(.infobox) td {
+  padding: 0.45rem 1.15rem 0.45rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.wp-content table:not(.infobox) th:last-child,
+.wp-content table:not(.infobox) td:last-child {
+  padding-right: 0;
+}
+
+.wp-content table:not(.infobox) thead th {
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--text-base);
+}
+
+.wp-content table:not(.infobox) tbody tr:not(:last-child) th,
+.wp-content table:not(.infobox) tbody tr:not(:last-child) td {
+  border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 35%, transparent);
+}

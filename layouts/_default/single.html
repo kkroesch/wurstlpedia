@@ -1,7 +1,12 @@
 {{ define "styles" }}
-  {{ $article := resources.Get "css/article.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $article.RelPermalink }}" integrity="{{ $article.Data.Integrity }}">
+  {{ $article := resources.Get "css/article.css" }}
+  {{ $table := resources.Get "css/table.css" }}
+  {{ $css := slice $article $table | resources.Concat "css/article.bundle.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="{{ "pagefind/pagefind-component-ui.css" | relURL }}">
+  <script src="{{ "pagefind/pagefind-component-ui.js" | relURL }}" type="module"></script>
 {{ end }}
 
 {{ define "main" }}

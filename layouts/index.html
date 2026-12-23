@@ -19,8 +19,7 @@
 
     <div class="search-container">
       <pagefind-config bundle-path="{{ "pagefind/" | relURL }}"></pagefind-config>
-      <pagefind-modal-trigger></pagefind-modal-trigger>
-      <pagefind-modal></pagefind-modal>
+      <pagefind-searchbox></pagefind-searchbox>
     </div>
 
     {{ $articles := (where site.RegularPages "Section" "artikel").ByDate.Reverse }}

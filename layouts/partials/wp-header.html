@@ -8,11 +8,8 @@
   </a>
 
   <div class="wp-header-center">
-    <form class="wp-search-form" id="search-form" role="search">
-      <label for="search-input" class="sr-only">{{ site.Title }} durchsuchen</label>
-      <input type="search" id="search-input" class="wp-search-input" placeholder="{{ site.Title }} durchsuchen" autocomplete="off">
-      <button type="submit" class="wp-search-btn">Suchen</button>
-    </form>
+    <pagefind-config bundle-path="{{ "pagefind/" | relURL }}"></pagefind-config>
+    <pagefind-searchbox></pagefind-searchbox>
   </div>
 
   <nav class="wp-header-end" aria-label="Benutzerwerkzeuge">
