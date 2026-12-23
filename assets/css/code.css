@@ -1,0 +1,90 @@
+/* Inline-Code im Fließtext */
+.wp-content :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-muted) 15%, transparent);
+  font-size: 0.9em;
+}
+
+/* Code-Rahmen mit optionaler Kopfzeile */
+.wp-code {
+  margin: 1.25rem 0;
+  border: 1px solid color-mix(in srgb, var(--text-muted) 35%, transparent);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.wp-code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-muted) 25%, transparent);
+  background: color-mix(in srgb, var(--text-muted) 10%, transparent);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.wp-content button.wp-code-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.wp-content button.wp-code-copy:hover,
+.wp-content button.wp-code-copy:focus-visible {
+  border-color: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  background: color-mix(in srgb, var(--text-muted) 15%, transparent);
+  color: var(--text-base);
+}
+
+.wp-content button.wp-code-copy .icon-check,
+.wp-content button.wp-code-copy.is-copied .icon-copy {
+  display: none;
+}
+
+.wp-content button.wp-code-copy.is-copied {
+  color: #2ea043;
+}
+
+.wp-content button.wp-code-copy.is-copied .icon-check {
+  display: block;
+}
+
+.wp-code .highlight {
+  margin: 0;
+}
+
+.wp-code pre.chroma {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.wp-content figure.wp-code pre.chroma {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.95rem; /* oder 1rem, falls noch grösser gewünscht */
+  line-height: 1.55;
+}
+
+.wp-content figure.wp-code pre.chroma code {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.wp-content :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-muted) 15%, transparent);
+  font-size: 0.95em;
+}

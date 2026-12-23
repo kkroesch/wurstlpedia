@@ -1,0 +1,17 @@
+{{- $lang := .Type | default "text" -}}
+{{- $label := .Attributes.title | default $lang -}}
+<figure class="wp-code" data-lang="{{ $lang }}">
+  <figcaption class="wp-code-bar" data-pagefind-ignore>
+    <span class="wp-code-lang">{{ $label }}</span>
+    <button type="button" class="wp-code-copy" aria-label="Code kopieren" title="Code kopieren">
+      <svg class="icon-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+      </svg>
+      <svg class="icon-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"/>
+      </svg>
+    </button>
+  </figcaption>
+  {{ highlight .Inner $lang .Options }}
+</figure>

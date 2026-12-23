@@ -20,3 +20,6 @@ fetch article category="common":
 
 serve:
     caddy run
+
+history:
+    uv run history.py

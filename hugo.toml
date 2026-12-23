@@ -17,6 +17,13 @@ title = 'Wurstlpedia'
     startLevel = 2
     endLevel = 3
     ordered = false
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
+    lineNos = false
+    lineNumbersInTable = true
+    tabWidth = 2
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = false

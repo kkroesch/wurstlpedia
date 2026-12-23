@@ -44,12 +44,59 @@
     });
   }
 
-  // Event-Delegation fuer Dummy-Aktionen (inkl. roter Links aus render-link.html)
+  // Event-Delegation 
   document.addEventListener('click', (e) => {
     const el = e.target.closest('.js-dummy-action');
     if (!el) return;
     e.preventDefault();
     showNotice(el.getAttribute('data-message') || 'Diese Funktion ist in der statischen Ausgabe deaktiviert.');
+  });
+
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (!ok) throw new Error('execCommand fehlgeschlagen');
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.wp-code-copy');
+    if (!btn) return;
+    e.preventDefault();
+    const box = btn.closest('.wp-code');
+    const code = box?.querySelector('td.lntd:last-child pre code')
+      ?? box?.querySelector('pre code')
+      ?? box?.querySelector('pre');
+    if (!code) {
+      console.warn('wp-code-copy: kein Code-Element gefunden', box);
+      return;
+    }
+    try {
+      await copyText(code.textContent);
+      btn.classList.add('is-copied');
+      btn.setAttribute('aria-label', 'Kopiert');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        btn.setAttribute('aria-label', 'Code kopieren');
+      }, 1400);
+    } catch (err) {
+      console.error('Kopieren fehlgeschlagen:', err);
+      btn.setAttribute('title', 'Kopieren fehlgeschlagen');
+    }
   });
 
   // ------------------------------------------------------------------------

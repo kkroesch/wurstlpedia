@@ -42,6 +42,17 @@ Dieser Artikel wurde aus der Wikipedia kopiert um die Tabellen zu demonstrieren.
 
 Im Mittelpunkt dieser Krimireihe steht der ehemalige Zielfahnder Georg Dengler, der nach seinem unschönen Ausscheiden aus dem [BKA](bundeskriminalamt-deutschland) als Privatermittler arbeitet. Seine meist politisch sehr brisanten Einsätze führen ihn in alle Gegenden Deutschlands und auch ins europäische Ausland. Dabei kommen ihm seine Erfahrungen und Verbindungen aus der Zeit beim BKA zugute; wobei er nun meist mit den Leuten zusammenarbeitet, die er zuvor jagen musste.
 
+So kann man Code einbauen:
+
+```python {title="beispiel.py" hl_lines=[2]}
+def greet(name: str) -> str:
+    return f"Servus, {name}"
+```
+
+oder aus dem Page Bundle
+
+a{{< snippet file="plot.py" >}}
+
 Seine Ehe ist gescheitert und das Verhältnis zu seinem 18-jährigen Sohn
 aufgrund seiner ständigen Abwesenheit nicht besonders gut.[^1]
 
