@@ -1,6 +1,8 @@
 # Wurstlpedia (Hugo)
 
 dev:
+    hugo
+    uv run python3 -m pagefind --site public --serve
     hugo server -D --disableFastRender
 
 build:
@@ -12,3 +14,6 @@ new slug:
 
 clean:
     rm -rf public resources
+
+fetch article category="common":
+    uv run --group fetch fetch_wiki.py "{{article}}" -s {{category}}
